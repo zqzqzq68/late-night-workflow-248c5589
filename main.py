@@ -9,7 +9,9 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 140
+    # The gate accepts 1 to 140 characters of UTF-8 text; this line is 127.
+    if not 1 <= len(LINE) <= 140 or not LINE.strip():
+        raise ValueError("entry line must be 1 to 140 non-blank characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(LINE)
